@@ -34,7 +34,7 @@ export const VIDEO_PROJECTS: VideoProject[] = FILES.map((file, i) => {
   return {
     id: i + 1,
     file,
-    src: `${VIDEO_HOST}/videos/${encodeURIComponent(file)}`,
+    src: `${VIDEO_HOST}/videos/${encodeURIComponent(file)}?v=2`,
     thumb: `/thumbs/${encodeURIComponent(title)}.jpg`,
     title,
   };
