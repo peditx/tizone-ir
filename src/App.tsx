@@ -1168,8 +1168,8 @@ export default function App() {
           <div className="menu-skills">{t('menu.skills')}</div>
 
           <div className="menu-drawer-footer">
-            <span>
-              {t('menu.footer')} ·{' '}
+            <span className="menu-drawer-credit">
+              <span>{t('menu.footer')}</span>
               <a
                 className="menu-design-credit"
                 href="https://peditx.ir"

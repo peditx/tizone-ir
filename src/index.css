@@ -1642,6 +1642,12 @@ html.opera-gx .stage.is-s2 .s2-el {
   color: rgba(237, 227, 218, 0.72);
 }
 
+.menu-drawer-credit {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
 .menu-drawer-film-btn {
   background: none;
   border: 1px solid rgba(237, 227, 218, 0.3);
