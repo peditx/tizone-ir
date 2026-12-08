@@ -1,4 +1,4 @@
-const CACHE = 'partizone-v1';
+const CACHE = 'partizone-v2';
 const CORE = [
   '/',
   '/index.html',
@@ -24,8 +24,10 @@ self.addEventListener('activate', (event) => {
 self.addEventListener('fetch', (event) => {
   const req = event.request;
   if (req.method !== 'GET') return;
-  // Videos are hundreds of MB — leave them to the browser, never cache them.
-  if (new URL(req.url).pathname.startsWith('/videos/')) return;
+  // Videos are huge and hashed JS/CSS must never be served stale — leave both
+  // to the browser cache; the SW only keeps the offline shell.
+  const path = new URL(req.url).pathname;
+  if (path.startsWith('/videos/') || path.startsWith('/assets/')) return;
 
   if (req.mode === 'navigate') {
     event.respondWith(
