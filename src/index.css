@@ -1120,6 +1120,12 @@ html.opera-gx .stage.is-s2 .s2-el {
     width: 300px;
   }
 
+  /* RTL body stays left, opposite the RTL video card (same as on desktop). */
+  [dir="rtl"] .h1-body {
+    left: 18px;
+    right: auto;
+  }
+
   .video-card {
     top: calc(130px + 3 * 1.2 * min(40px, 5.4vw) + 16px);
     width: 200px;
