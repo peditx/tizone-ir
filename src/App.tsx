@@ -546,9 +546,11 @@ export default function App() {
 
     goRef.current = go;
 
+    // Mobile: let the intro finish before the heavy frame decode starts.
+    const lightDevice = window.matchMedia('(max-width: 820px), (pointer: coarse)').matches;
     const cacheTimer = window.setTimeout(() => {
       cache.load();
-    }, 1200);
+    }, lightDevice ? 4000 : 1200);
 
     let introStarted = false;
     let blobUrlToRevoke: string | null = null;
@@ -590,11 +592,13 @@ export default function App() {
     const heroPlateReady = plateH1Ref.current
       ? plateH1Ref.current.decode().catch(() => undefined)
       : Promise.resolve();
-    const moundsReady = cleanMoundsAndApply(moundLRef.current, moundRRef.current).then(
-      (url) => {
-        blobUrlToRevoke = url;
-      }
-    );
+    // The per-pixel green pass blocks the intro on phones; keep the original
+    // plate there instead — the camera work is decorative, not content.
+    const moundsReady = lightDevice
+      ? Promise.resolve()
+      : cleanMoundsAndApply(moundLRef.current, moundRRef.current).then((url) => {
+          blobUrlToRevoke = url;
+        });
 
     const failsafeTimer = window.setTimeout(triggerIntro, 2500);
     Promise.all([fontsReady, heroPlateReady, moundsReady]).then(() => {

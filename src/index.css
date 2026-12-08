@@ -715,10 +715,11 @@ html.opera-gx .stage.is-s2 .s2-el {
   right: calc(92 * var(--u));
 }
 
-[dir="rtl"] .cap-1 { left: auto; right: calc(37 * var(--u)); }
-[dir="rtl"] .cap-2 { left: auto; right: calc(411 * var(--u)); }
-[dir="rtl"] .cap-3 { left: auto; right: calc(786 * var(--u)); }
-[dir="rtl"] .cap-4 { left: auto; right: calc(1173 * var(--u)); }
+/* Persian caption order runs 04 → 01 from right to left (user's design). */
+[dir="rtl"] .cap-1 { left: auto; right: calc(1173 * var(--u)); order: 4; }
+[dir="rtl"] .cap-2 { left: auto; right: calc(786 * var(--u)); order: 3; }
+[dir="rtl"] .cap-3 { left: auto; right: calc(411 * var(--u)); order: 2; }
+[dir="rtl"] .cap-4 { left: auto; right: calc(37 * var(--u)); order: 1; }
 
 [dir="rtl"] .cap-txt {
   border-left: none;
