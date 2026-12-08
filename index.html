@@ -28,6 +28,25 @@
         var fa = lang.indexOf('fa') === 0;
         document.documentElement.lang = fa ? 'fa' : 'en';
         document.documentElement.dir = fa ? 'rtl' : 'ltr';
+
+        // One-time reset for browsers still controlled by the old SW cache.
+        try {
+          if (localStorage.getItem('pz-sw-version') !== '2') {
+            localStorage.setItem('pz-sw-version', '2');
+            var jobs = [];
+            if ('serviceWorker' in navigator) {
+              jobs.push(navigator.serviceWorker.getRegistrations().then(function (rs) {
+                return Promise.all(rs.map(function (r) { return r.unregister(); }));
+              }));
+            }
+            if (window.caches) {
+              jobs.push(caches.keys().then(function (ks) {
+                return Promise.all(ks.map(function (k) { return caches.delete(k); }));
+              }));
+            }
+            Promise.all(jobs).then(function () { location.reload(); }, function () { location.reload(); });
+          }
+        } catch (e) {}
       })();
     </script>
   </head>
