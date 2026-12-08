@@ -1645,7 +1645,7 @@ html.opera-gx .stage.is-s2 .s2-el {
 .menu-drawer-credit {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 16px;
 }
 
 .menu-drawer-film-btn {
