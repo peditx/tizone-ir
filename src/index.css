@@ -1577,10 +1577,6 @@ html.opera-gx .stage.is-s2 .s2-el {
   text-transform: uppercase;
 }
 
-[dir="rtl"] .menu-drawer-title {
-  font-family: var(--font-fa-display);
-}
-
 .menu-drawer-nav {
   list-style: none;
   display: flex;
@@ -1598,7 +1594,8 @@ html.opera-gx .stage.is-s2 .s2-el {
 }
 
 [dir="rtl"] .menu-drawer-link {
-  font-family: var(--font-fa-display);
+  font-family: var(--font-fa-body);
+  font-weight: 600;
 }
 
 .menu-drawer-num {
