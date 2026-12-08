@@ -493,7 +493,7 @@
   position: absolute;
   left: calc(74 * var(--u));
   top: calc(124 * var(--u));
-  font-family: var(--font-fa-display);
+  font-family: var(--font-latin-display);
   font-weight: 900;
   font-size: calc(37.7 * var(--u));
   line-height: calc(43 * var(--u));
@@ -734,6 +734,7 @@ html.opera-gx .stage.is-s2 .s2-el {
 [dir="rtl"] .s2-title {
   left: auto;
   right: calc(74 * var(--u));
+  font-family: var(--font-fa-display);
   /* Keep the Latin brand in its exact casing inside Persian copy. */
   text-transform: none;
 }
