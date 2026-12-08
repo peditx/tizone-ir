@@ -1,0 +1,131 @@
+{
+  "nav": {
+    "intro": "Intro",
+    "projects": "Work",
+    "resume": "CV",
+    "telegram": "Telegram",
+    "instagram": "Instagram"
+  },
+  "logo": {
+    "ariaLabel": "Partizone home"
+  },
+  "menu": {
+    "ariaLabel": "Menu",
+    "title": "Partizone",
+    "close": "Close menu",
+    "playFilm": "Play showreel",
+    "sections": "Sections",
+    "footer": "Parsa Alemahmoud · Tehran",
+    "email": "parsa.alem@gmail.com",
+    "phone": "+989120191474",
+    "instagram": "Instagram",
+    "telegram": "Telegram",
+    "resume": "Download CV",
+    "skills": "Premiere · After Effects · DaVinci Resolve · Photoshop"
+  },
+  "hero": {
+    "title": "Editing & directing with a creative vision.",
+    "body": "Parsa Alemahmoud — professional video editor with experience at IRIB Channel 5 | graduate of the IRIB Soroush Broadcasting School.",
+    "captions": [
+      { "num": "01", "line1": "Music videos,", "line2": "cinematic & creative." },
+      { "num": "02", "line1": "Brand campaigns,", "line2": "motion & graphics." },
+      { "num": "03", "line1": "Short films,", "line2": "stories that stay." },
+      { "num": "04", "line1": "Editing that", "line2": "brings ideas to life." }
+    ],
+    "videoCard": {
+      "ariaLabel": "Play selected work",
+      "play": "Play"
+    },
+    "plateAriaLabel": "Cinematic view of the Partizone workspace"
+  },
+  "section2": {
+    "title": "Featured work\nParsa Alemahmoud.",
+    "body": "Editing in Premiere and DaVinci Resolve, motion graphics in After Effects and image prep in Photoshop — a selection of work by Parsa Alemahmoud.",
+    "arrow": {
+      "ariaLabel": "Explore the work"
+    },
+    "expandAria": "Show all works",
+    "collapseAria": "Hide works",
+    "moreLabel": "More work",
+    "cards": [
+      {
+        "id": 1,
+        "title": "Music Video Production",
+        "description": "A cinematic music video with stunning visuals and creative editing.",
+        "label": "View work"
+      },
+      {
+        "id": 2,
+        "title": "Brand Commercial Campaign",
+        "description": "High-energy commercial work for brands such as Anubis, DoctorTo and Safab.",
+        "label": "View work"
+      },
+      {
+        "id": 3,
+        "title": "Motion Graphics & Finishing",
+        "description": "Motion, graphics and colour grading with After Effects and DaVinci Resolve.",
+        "label": "View work"
+      }
+    ]
+  },
+  "gallery": {
+    "title": "Parsa Alemahmoud — Selected Work",
+    "subtitle": "Tap any video to play it.",
+    "button": "Play all videos"
+  },
+  "drawer": {
+    "title": "All Works",
+    "subtitle": "Parsa Alemahmoud — Selected Work",
+    "close": "Close"
+  },
+  "filmModal": {
+    "ariaLabel": "Partizone selected work",
+    "close": "Close"
+  },
+  "hallModal": {
+    "close": "Close detail"
+  },
+  "resume": {
+    "title": "CV",
+    "role": "Editor",
+    "aboutTitle": "About",
+    "about": "Video editor active professionally since 2015, with experience across media organisations, commercial companies and a wide range of brands. Skilled in editing, colour grading and visual content production. Two years with IRIB Channel 5 plus work on varied advertising and commercial projects. Graduate in directing and fluent in English.",
+    "educationTitle": "Education",
+    "education": [
+      { "title": "BA in Directing", "sub": "IRIB Soroush University", "years": "2016 – 2023" },
+      { "title": "TTC Certificate", "sub": "Hamkadeh Academy", "years": "2023 – 2024" }
+    ],
+    "experienceTitle": "Experience",
+    "experience": [
+      { "title": "Video Editor", "sub": "IRIB Channel 5", "years": "Two years" },
+      { "title": "Advertising & commercial projects", "sub": "Work with various brands and studios", "years": "" }
+    ],
+    "skillsTitle": "Specialised skills",
+    "skills": [
+      { "title": "Editing", "sub": "Adobe Premiere Pro" },
+      { "title": "Motion graphics & visual effects", "sub": "Adobe After Effects" },
+      { "title": "Colour grading", "sub": "DaVinci Resolve" },
+      { "title": "Image editing & preparation", "sub": "Adobe Photoshop" }
+    ],
+    "brandsTitle": "Brands & studios worked with",
+    "brands": "Dr.To, Hamkadeh Psychology Centre, 5040, Tehran Amphitheatre, Padideh, Safab, Rozalin, Routinet, H.B. Board, Anubis Cosmetics, Soumeh and equipment brands",
+    "languageTitle": "Languages",
+    "languageValue": "English (professional)",
+    "download": "Download PDF",
+    "close": "Close"
+  },
+  "slider": {
+    "close": "Close",
+    "prev": "Previous video",
+    "next": "Next video",
+    "play": "Play",
+    "hint": "Use the arrows or scroll to browse",
+    "moreLabel": "More work"
+  },
+  "language": {
+    "fa": "فارسی",
+    "en": "English",
+    "switchToFa": "فارسی",
+    "switchToEn": "English"
+  }
+}

@@ -1,0 +1,260 @@
+.ef-resume {
+  position: fixed;
+  inset: 0;
+  z-index: 52;
+  overflow-y: auto;
+  background: var(--dark);
+  color: var(--light);
+  font-family: var(--font-fa-body);
+  animation: ef-veil-in 0.4s var(--ease-out) both;
+}
+
+/* Scrollbar styling for resume page */
+.ef-resume::-webkit-scrollbar {
+  width: 8px;
+}
+.ef-resume::-webkit-scrollbar-track {
+  background: var(--dark);
+}
+.ef-resume::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, var(--soft) 0%, var(--accent) 100%);
+  border-radius: 4px;
+  border: 1px solid rgba(237, 227, 218, 0.1);
+}
+.ef-resume::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, var(--accent) 0%, var(--soft) 100%);
+}
+
+/* Firefox scrollbar */
+.ef-resume {
+  scrollbar-width: thin;
+  scrollbar-color: var(--soft) var(--dark);
+}
+
+.ef-resume-glow {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse 70% 45% at 50% 0%, rgba(224, 122, 47, 0.14), transparent 72%);
+}
+
+.ef-resume-sheet {
+  position: relative;
+  width: min(1040px, 100%);
+  margin: 0 auto;
+  padding: 40px clamp(20px, 5vw, 64px) 56px;
+  animation: ef-sheet-up-in 0.55s var(--ease-out) both;
+}
+
+.ef-resume-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid rgba(237, 227, 218, 0.16);
+}
+
+.ef-resume-kicker {
+  font-family: var(--font-latin-display);
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(237, 227, 218, 0.5);
+}
+
+.ef-resume-head h2 {
+  margin-top: 6px;
+  font-family: var(--font-fa-display);
+  font-size: clamp(28px, 4vw, 46px);
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.ef-resume-close {
+  flex: 0 0 auto;
+  padding: 8px 12px;
+  background: transparent;
+  border: 1px solid rgba(237, 227, 218, 0.25);
+  color: var(--light);
+  font-family: var(--font-fa-body);
+  font-size: 12px;
+  cursor: pointer;
+  transition: background 0.25s var(--ease-out), color 0.25s var(--ease-out);
+}
+
+.ef-resume-close:hover {
+  background: var(--light);
+  color: var(--dark);
+}
+
+.ef-resume-identity {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 14px;
+  padding: 28px 0 8px;
+}
+
+.ef-resume-identity h3 {
+  font-family: var(--font-fa-display);
+  font-size: clamp(22px, 3vw, 34px);
+  font-weight: 500;
+}
+
+.ef-resume-identity span {
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  color: rgba(237, 227, 218, 0.55);
+}
+
+.ef-resume-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: clamp(24px, 5vw, 64px);
+  padding-top: 20px;
+}
+
+.ef-resume section {
+  margin-bottom: 30px;
+}
+
+.ef-resume h4 {
+  margin-bottom: 12px;
+  font-family: var(--font-fa-display);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: rgba(237, 227, 218, 0.62);
+}
+
+.ef-resume p {
+  font-size: 13px;
+  line-height: 1.9;
+  color: rgba(237, 227, 218, 0.82);
+  white-space: pre-wrap;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
+.ef-resume-rows,
+.ef-resume-skills {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.ef-resume-rows li {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+  padding: 12px 0;
+  border-bottom: 1px solid rgba(237, 227, 218, 0.1);
+}
+
+.ef-resume-row-title {
+  font-size: 14px;
+  color: var(--light);
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.ef-resume-row-sub {
+  font-size: 12px;
+  color: rgba(237, 227, 218, 0.6);
+  white-space: pre-wrap;
+  flex: 1;
+  min-width: 0;
+}
+
+.ef-resume-row-years {
+  margin-inline-start: auto;
+  font-family: var(--font-latin-display);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  color: rgba(237, 227, 218, 0.45);
+  direction: ltr;
+}
+
+.ef-resume-skills li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  padding: 9px 0;
+  border-bottom: 1px solid rgba(237, 227, 218, 0.1);
+  min-width: 0;
+}
+
+.ef-resume-skills li span {
+  font-size: 13px;
+  flex-shrink: 0;
+}
+
+.ef-resume-skills li em {
+  font-family: var(--font-latin-body);
+  font-style: normal;
+  font-size: 11px;
+  color: rgba(237, 227, 218, 0.5);
+  direction: ltr;
+  flex-shrink: 1;
+  text-align: right;
+}
+
+.ef-resume-small {
+  font-size: 12px;
+  line-height: 1.8;
+  color: rgba(237, 227, 218, 0.66);
+  white-space: pre-wrap;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
+.ef-resume-foot {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px 22px;
+  margin-top: 12px;
+  padding-top: 22px;
+  border-top: 1px solid rgba(237, 227, 218, 0.16);
+}
+
+.ef-resume-foot a {
+  font-family: var(--font-latin-body);
+  font-size: 12px;
+  color: rgba(237, 227, 218, 0.7);
+  border-bottom: 1px solid rgba(237, 227, 218, 0.25);
+  padding-bottom: 2px;
+  text-decoration: none;
+}
+
+.ef-resume-foot a:hover {
+  color: var(--light);
+  border-color: var(--light);
+}
+
+.ef-resume-download {
+  margin-inline-start: auto;
+  padding: 9px 16px !important;
+  background: var(--light);
+  color: var(--dark) !important;
+  border: 1px solid var(--light) !important;
+  font-family: var(--font-fa-body) !important;
+  font-weight: 600;
+}
+
+.ef-resume-download:hover {
+  background: rgba(237, 227, 218, 0.82) !important;
+  color: var(--dark) !important;
+}
+
+@media (max-width: 760px) {
+  .ef-resume-sheet { padding-top: 26px; }
+  .ef-resume-grid { grid-template-columns: 1fr; gap: 8px; }
+  .ef-resume-foot { gap: 10px 16px; }
+  .ef-resume-download { margin-inline-start: 0; }
+}

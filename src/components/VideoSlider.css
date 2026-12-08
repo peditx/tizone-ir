@@ -1,0 +1,388 @@
+/* Video slider — built on the site's own palette and typography */
+
+.ef-slider {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--dark);
+  color: var(--light);
+  font-family: var(--font-fa-body);
+}
+
+.ef-slider-glow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse 70% 48% at 50% 100%, rgba(224, 122, 47, 0.16), transparent 72%);
+}
+
+.ef-slider-head {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 28px clamp(20px, 4vw, 56px) 0;
+}
+
+.ef-slider-kicker {
+  font-family: var(--font-latin-display);
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(237, 227, 218, 0.5);
+}
+
+.ef-slider-heading h3 {
+  margin-top: 6px;
+  font-family: var(--font-fa-display);
+  font-size: clamp(20px, 2.6vw, 34px);
+  font-weight: 500;
+  line-height: 1.25;
+}
+
+.ef-slider-heading p {
+  margin-top: 6px;
+  font-size: 12px;
+  color: rgba(237, 227, 218, 0.6);
+}
+
+.ef-slider-head-right {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex: 0 0 auto;
+}
+
+/* RTL: reverse head-right elements */
+[dir="rtl"] .ef-slider-head-right {
+  flex-direction: row-reverse;
+}
+
+.ef-slider-count {
+  font-family: var(--font-latin-display);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.08em;
+  opacity: 0.85;
+}
+
+.ef-slider-count-sep {
+  margin: 0 6px;
+  opacity: 0.45;
+}
+
+.ef-slider-more-label {
+  font-family: var(--font-fa-display);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--light);
+  opacity: 0.85;
+  white-space: nowrap;
+}
+
+.ef-slider-close,
+.ef-slider-arrow,
+.ef-slider-player-close,
+.ef-slider-player-foot button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: 1px solid rgba(237, 227, 218, 0.25);
+  color: var(--light);
+  cursor: pointer;
+  transition: background 0.25s var(--ease-out), color 0.25s var(--ease-out), border-color 0.25s var(--ease-out);
+}
+
+.ef-slider-close:hover,
+.ef-slider-arrow:hover:not(:disabled),
+.ef-slider-player-close:hover,
+.ef-slider-player-foot button:hover:not(:disabled) {
+  background: var(--light);
+  color: var(--dark);
+  border-color: var(--light);
+}
+
+.ef-slider-close {
+  width: 36px;
+  height: 36px;
+  font-size: 18px;
+  line-height: 1;
+}
+
+.ef-slider-stage {
+  /* Most reels are 9:16 from Instagram — size the cards by height so they
+     always fit the viewport, and derive the width from the portrait ratio. */
+  --slider-card-h: min(64vh, 520px);
+  --slider-card-w: calc(var(--slider-card-h) * 9 / 16);
+  --slider-gap: min(2vw, 24px);
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 18px 0;
+  touch-action: pan-y;
+}
+
+.ef-slider-track {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  margin-left: calc(var(--slider-card-w) / -2);
+  display: flex;
+  gap: var(--slider-gap);
+  /* direction inherited from dir attribute on element */
+  will-change: transform;
+  /* Track always lays out LTR: move LEFT (negative) to center higher indices.
+     Keeping one direction avoids reversed clicks/drag in RTL. */
+  transform: translateY(-50%) translateX(calc(var(--slider-i) * -1 * (var(--slider-card-w) + var(--slider-gap))));
+  transition: transform 0.7s var(--ease-out);
+}
+
+.ef-slider-card {
+  position: relative;
+  flex: 0 0 var(--slider-card-w);
+  width: var(--slider-card-w);
+  height: var(--slider-card-h);
+  aspect-ratio: 9 / 16;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid rgba(237, 227, 218, 0.16);
+  background: var(--dark);
+  color: var(--light);
+  cursor: pointer;
+  opacity: calc(1 - var(--slider-offset) * 0.22);
+  transform: scale(calc(1 - var(--slider-offset) * 0.07));
+  transition: opacity 0.6s var(--ease-out), transform 0.6s var(--ease-out), border-color 0.3s;
+}
+
+.ef-slider-card.active {
+  opacity: 1;
+  transform: scale(1);
+  border-color: rgba(237, 227, 218, 0.45);
+}
+
+.ef-slider-thumb {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  transition: transform 0.9s var(--ease-out);
+}
+
+.ef-slider-card:hover .ef-slider-thumb {
+  transform: scale(1.05);
+}
+
+.ef-slider-card-veil {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(18, 17, 16, 0.82), rgba(18, 17, 16, 0.04) 62%);
+  pointer-events: none;
+}
+
+.ef-slider-card-meta {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 14px;
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  direction: ltr;
+  text-align: left;
+}
+
+.ef-slider-card-num {
+  font-family: var(--font-latin-display);
+  font-size: 12px;
+  opacity: 0.6;
+  font-variant-numeric: tabular-nums;
+}
+
+.ef-slider-card-title {
+  font-family: var(--font-fa-body);
+  font-size: 13px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ef-slider-foot {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: row;
+  direction: ltr;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  padding: 8px 24px 32px;
+}
+
+.ef-slider-arrow {
+  width: 42px;
+  height: 42px;
+  flex: 0 0 auto;
+  font-family: var(--font-latin-body);
+  font-size: 25px;
+  line-height: 1;
+}
+
+.ef-slider-arrow:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+.ef-slider-foot-center {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+  max-width: 340px;
+  text-align: center;
+}
+
+.ef-slider-now {
+  font-size: 13px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ef-slider-hint {
+  font-size: 11px;
+  color: rgba(237, 227, 218, 0.5);
+}
+
+.ef-slider-play {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex: 0 0 auto;
+  padding: 12px 18px;
+  border: 1px solid var(--light);
+  background: var(--light);
+  color: var(--dark);
+  font-family: var(--font-fa-body);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.25s var(--ease-out);
+}
+
+.ef-slider-play:hover {
+  opacity: 0.82;
+}
+
+.ef-slider-player {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(18, 17, 16, 0.9);
+  backdrop-filter: blur(8px);
+}
+
+.ef-slider-player-panel {
+  position: relative;
+  width: max-content;
+  max-width: 100%;
+  border: 1px solid rgba(237, 227, 218, 0.18);
+  background: var(--dark);
+}
+
+.ef-slider-player-panel video {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  max-height: 72vh;
+  margin: 0 auto;
+  background: #0b0a09;
+}
+
+.ef-slider-player-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 2;
+  width: 34px;
+  height: 34px;
+  font-size: 18px;
+  line-height: 1;
+  background: rgba(18, 17, 16, 0.72);
+}
+
+.ef-slider-player-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 16px;
+  direction: ltr;
+}
+
+.ef-slider-player-foot button {
+  width: 34px;
+  height: 34px;
+  flex: 0 0 auto;
+  font-family: var(--font-latin-body);
+  font-size: 20px;
+  line-height: 1;
+}
+
+.ef-slider-player-foot button:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+.ef-slider-player-foot span {
+  font-size: 13px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Open/close as a sheet that rises from the bottom — never a hard cut. */
+.ef-slider {
+  animation: ef-sheet-up-in 0.55s var(--ease-out) both;
+}
+
+.ef-slider.closing {
+  animation: ef-sheet-down-out 0.4s var(--ease-out) forwards;
+}
+
+.ef-slider-head { animation: ef-veil-in 0.5s 0.26s both; }
+.ef-slider-stage { animation: ef-veil-in 0.55s 0.32s both; }
+.ef-slider-foot { animation: ef-veil-in 0.5s 0.4s both; }
+
+.ef-slider.closing .ef-slider-head,
+.ef-slider.closing .ef-slider-stage,
+.ef-slider.closing .ef-slider-foot {
+  animation: ef-veil-out 0.25s both;
+}
+
+.ef-slider-player { animation: ef-veil-in 0.3s var(--ease-out) both; }
+.ef-slider-player-panel { animation: ef-card-rise 0.4s var(--ease-out) both; }
+
+/* Arrows keep one visual order in both languages: ‹ prev / › next. */
+
+@media (max-width: 720px) {
+  .ef-slider-stage { --slider-card-w: min(calc(var(--slider-card-h) * 9 / 16), 76vw); }
+  .ef-slider-head { padding: 20px 18px 0; }
+  .ef-slider-heading p, .ef-slider-hint { display: none; }
+  .ef-slider-foot { flex-wrap: wrap; gap: 10px; padding-bottom: 20px; }
+  .ef-slider-foot-center { order: -1; width: 100%; max-width: none; }
+}
