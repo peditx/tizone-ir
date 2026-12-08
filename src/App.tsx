@@ -1146,7 +1146,9 @@ export default function App() {
 
           <div className="menu-contact">
             <a href="mailto:parsa.alem@gmail.com">{t('menu.email')}</a>
-            <a href="tel:+989120191474">{t('menu.phone')}</a>
+            <a href="tel:+989120191474">
+              <bdi dir="ltr">{t('menu.phone')}</bdi>
+            </a>
             <a href="https://instagram.com/thepartizone" target="_blank" rel="noreferrer">
               {t('menu.instagram')}
             </a>
