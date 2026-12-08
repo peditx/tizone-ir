@@ -31,8 +31,8 @@
 
         // One-time reset for browsers still controlled by the old SW cache.
         try {
-          if (localStorage.getItem('pz-sw-version') !== '3') {
-            localStorage.setItem('pz-sw-version', '3');
+          if (localStorage.getItem('pz-sw-version') !== '4') {
+            localStorage.setItem('pz-sw-version', '4');
             var jobs = [];
             if ('serviceWorker' in navigator) {
               jobs.push(navigator.serviceWorker.getRegistrations().then(function (rs) {
