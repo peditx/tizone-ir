@@ -1082,13 +1082,13 @@ html.opera-gx .stage.is-s2 .s2-el {
   }
 }
 
-/* Phones and narrow landscape windows: park the hero card above the
-   captions instead of on top of the body copy. Portrait tablets keep it
-   beside the text (see the RTL body rule below). */
+/* Phones and narrow landscape windows: Persian body copy sits on the right,
+   so the card moves to the left — same top, no overlap. Portrait tablets keep
+   the card on the right (their body copy was moved left below). */
 @media (max-width: 599px), (max-width: 820px) and (min-aspect-ratio: 1/1) {
-  .video-card {
-    top: auto;
-    bottom: 100px;
+  [dir="rtl"] .video-card {
+    left: 18px;
+    right: auto;
   }
 }
 
@@ -1140,6 +1140,12 @@ html.opera-gx .stage.is-s2 .s2-el {
     top: calc(130px + 3 * 1.2 * min(40px, 5.4vw) + 16px);
     width: 200px;
     height: 140px;
+  }
+
+  /* Square viewports match both media blocks: keep the card on the right. */
+  [dir="rtl"] .video-card {
+    left: auto;
+    right: calc(92 * var(--u));
   }
 
   .captions {
