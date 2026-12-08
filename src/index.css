@@ -728,10 +728,6 @@ html.opera-gx .stage.is-s2 .s2-el {
   padding-right: calc(12 * var(--u));
 }
 
-[dir="rtl"] .mi {
-  flex-direction: row-reverse;
-}
-
 [dir="rtl"] .s2-title {
   left: auto;
   right: calc(74 * var(--u));
