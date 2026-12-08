@@ -1,4 +1,4 @@
-const CACHE = 'partizone-v2';
+const CACHE = 'partizone-v3';
 const CORE = [
   '/',
   '/index.html',
