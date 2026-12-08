@@ -1083,6 +1083,13 @@ html.opera-gx .stage.is-s2 .s2-el {
   }
 }
 
+/* Phones: the hero card crowds the copy; the menu's play-reel button stays. */
+@media (max-width: 599px) {
+  .video-card {
+    display: none;
+  }
+}
+
 /* Responsive: Tablets in portrait (width >= 600px and portrait) */
 @media (min-width: 600px) and (max-aspect-ratio: 1/1) {
   :root {
