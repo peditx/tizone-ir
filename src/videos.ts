@@ -26,12 +26,15 @@ const FILES = [
   'شب یلدا.mp4',
 ];
 
+// The apex edge stalls on media range requests; `www` serves the same files fast.
+const VIDEO_HOST = import.meta.env.PROD ? 'https://www.tizone.ir' : '';
+
 export const VIDEO_PROJECTS: VideoProject[] = FILES.map((file, i) => {
   const title = file.replace(/\.[^.]+$/, '');
   return {
     id: i + 1,
     file,
-    src: `/videos/${encodeURIComponent(file)}`,
+    src: `${VIDEO_HOST}/videos/${encodeURIComponent(file)}`,
     thumb: `/thumbs/${encodeURIComponent(title)}.jpg`,
     title,
   };
