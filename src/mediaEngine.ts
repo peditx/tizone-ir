@@ -32,14 +32,19 @@ export async function cleanMoundsAndApply(
     const h = img.naturalHeight;
     if (!w || !h) return null;
 
+    // ponytail: half-res green cleanup costs ~4x less on phones. Ceiling: soft
+    // edges; raise the 800px cap if detail matters.
+    const scale = Math.min(1, 800 / w);
+    const tw = Math.round(w * scale);
+    const th = Math.round(h * scale);
     const canvas = document.createElement('canvas');
-    canvas.width = w;
-    canvas.height = h;
+    canvas.width = tw;
+    canvas.height = th;
     const ctx = canvas.getContext('2d');
     if (!ctx) return null;
 
-    ctx.drawImage(img, 0, 0);
-    const imgData = ctx.getImageData(0, 0, w, h);
+    ctx.drawImage(img, 0, 0, tw, th);
+    const imgData = ctx.getImageData(0, 0, tw, th);
     const data = imgData.data;
 
     for (let i = 0; i < data.length; i += 4) {

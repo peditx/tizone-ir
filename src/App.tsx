@@ -592,13 +592,11 @@ export default function App() {
     const heroPlateReady = plateH1Ref.current
       ? plateH1Ref.current.decode().catch(() => undefined)
       : Promise.resolve();
-    // The per-pixel green pass blocks the intro on phones; keep the original
-    // plate there instead — the camera work is decorative, not content.
-    const moundsReady = lightDevice
-      ? Promise.resolve()
-      : cleanMoundsAndApply(moundLRef.current, moundRRef.current).then((url) => {
-          blobUrlToRevoke = url;
-        });
+    const moundsReady = cleanMoundsAndApply(moundLRef.current, moundRRef.current).then(
+      (url) => {
+        blobUrlToRevoke = url;
+      }
+    );
 
     const failsafeTimer = window.setTimeout(triggerIntro, 2500);
     Promise.all([fontsReady, heroPlateReady, moundsReady]).then(() => {
