@@ -1168,7 +1168,17 @@ export default function App() {
           <div className="menu-skills">{t('menu.skills')}</div>
 
           <div className="menu-drawer-footer">
-            <span>{t('menu.footer')}</span>
+            <span>
+              {t('menu.footer')} ·{' '}
+              <a
+                className="menu-design-credit"
+                href="https://peditx.ir"
+                target="_blank"
+                rel="noreferrer"
+              >
+                Design by PeDitX
+              </a>
+            </span>
             <button
               type="button"
               className="menu-drawer-film-btn"

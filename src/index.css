@@ -1611,14 +1611,17 @@ html.opera-gx .stage.is-s2 .s2-el {
   font-size: 12px;
 }
 
-.menu-contact a {
+.menu-contact a,
+.menu-design-credit {
   color: rgba(237, 227, 218, 0.7);
   border-bottom: 1px solid rgba(237, 227, 218, 0.25);
   padding-bottom: 2px;
 }
 
 .menu-contact a:hover,
-.menu-contact a:focus-visible {
+.menu-contact a:focus-visible,
+.menu-design-credit:hover,
+.menu-design-credit:focus-visible {
   color: var(--light);
   border-color: var(--light);
 }
