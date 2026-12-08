@@ -844,7 +844,6 @@ html.opera-gx .stage.is-s2 .s2-el {
     font-size: 11px;
   }
 
-  .video-card,
   .glyphs,
   .s2-more {
     display: none;
@@ -1083,11 +1082,13 @@ html.opera-gx .stage.is-s2 .s2-el {
   }
 }
 
-/* Phones and narrow landscape windows: the hero card crowds the copy;
-   the menu's play-reel button stays. Portrait tablets keep the card. */
+/* Phones and narrow landscape windows: park the hero card above the
+   captions instead of on top of the body copy. Portrait tablets keep it
+   beside the text (see the RTL body rule below). */
 @media (max-width: 599px), (max-width: 820px) and (min-aspect-ratio: 1/1) {
   .video-card {
-    display: none;
+    top: auto;
+    bottom: 100px;
   }
 }
 
@@ -1223,7 +1224,6 @@ html.opera-gx .stage.is-s2 .s2-el {
     font-size: 11px;
   }
 
-  .video-card,
   .glyphs,
   .s2-more {
     display: none;
